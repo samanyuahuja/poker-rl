@@ -75,6 +75,9 @@ def read_training_manifest(
             if algorithm not in TRAINED_ALGORITHMS:
                 continue
 
+            if training_seed < 0:
+                raise ValueError("Training seed must be non-negative.")
+
             if not math.isfinite(budget_seconds) or budget_seconds <= 0:
                 raise ValueError("Training budget must be finite and positive.")
 

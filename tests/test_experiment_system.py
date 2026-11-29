@@ -150,6 +150,17 @@ class EvaluationInputTests(unittest.TestCase):
             )
 
 class BenchmarkManifestTests(unittest.TestCase):
+    def test_rejects_negative_training_seed(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = self.write_manifest(directory, [{
+                "algorithm": algorithm,
+                "training_seed": -1,
+                "budget_seconds": 300,
+                "run_directory": algorithm,
+            } for algorithm in ("dqn", "nfsp", "cfr")])
+            with self.assertRaisesRegex(ValueError, "non-negative"):
+                read_training_manifest(path)
+
     def test_rejects_invalid_training_budgets(self):
         with tempfile.TemporaryDirectory() as directory:
             for budget in (0, -1, float("inf"), float("nan")):
