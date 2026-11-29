@@ -150,6 +150,19 @@ class EvaluationInputTests(unittest.TestCase):
             )
 
 class BenchmarkManifestTests(unittest.TestCase):
+    def test_rejects_invalid_training_budgets(self):
+        with tempfile.TemporaryDirectory() as directory:
+            for budget in (0, -1, float("inf"), float("nan")):
+                with self.subTest(budget=budget):
+                    path = self.write_manifest(directory, [{
+                        "algorithm": "dqn",
+                        "training_seed": 1,
+                        "budget_seconds": budget,
+                        "run_directory": "run",
+                    }])
+                    with self.assertRaisesRegex(ValueError, "finite and positive"):
+                        read_training_manifest(path)
+
     def write_manifest(self, directory, rows):
         manifest_path = Path(directory) / "manifest.csv"
 
