@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import csv
+import math
 import statistics
 from numbers import Integral
 from pathlib import Path
@@ -73,6 +74,9 @@ def read_training_manifest(
 
             if algorithm not in TRAINED_ALGORITHMS:
                 continue
+
+            if not math.isfinite(budget_seconds) or budget_seconds <= 0:
+                raise ValueError("Training budget must be finite and positive.")
 
             run_directory = Path(row["run_directory"])
 
