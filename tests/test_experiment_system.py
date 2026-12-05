@@ -150,6 +150,18 @@ class EvaluationInputTests(unittest.TestCase):
             )
 
 class BenchmarkManifestTests(unittest.TestCase):
+    def test_rejects_duplicate_training_run(self):
+        row = {
+            "algorithm": "dqn",
+            "training_seed": 1,
+            "budget_seconds": 300,
+            "run_directory": "run",
+        }
+        with tempfile.TemporaryDirectory() as directory:
+            path = self.write_manifest(directory, [row, row])
+            with self.assertRaisesRegex(ValueError, "Duplicate training run"):
+                read_training_manifest(path)
+
     def test_rejects_negative_training_seed(self):
         with tempfile.TemporaryDirectory() as directory:
             path = self.write_manifest(directory, [{
