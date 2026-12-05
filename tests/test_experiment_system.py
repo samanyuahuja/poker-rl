@@ -150,6 +150,19 @@ class EvaluationInputTests(unittest.TestCase):
             )
 
 class BenchmarkManifestTests(unittest.TestCase):
+    def test_rejects_mismatched_seed_sets(self):
+        row = {
+            "algorithm": "dqn",
+            "training_seed": 1,
+            "budget_seconds": 300,
+            "run_directory": "run",
+        }
+        with tempfile.TemporaryDirectory() as directory:
+            path = self.write_manifest(directory, [row, dict(row, algorithm="nfsp", training_seed=2),
+                     dict(row, algorithm="cfr")])
+            with self.assertRaisesRegex(ValueError, "same training seeds"):
+                read_training_manifest(path)
+
     def test_rejects_duplicate_training_run(self):
         row = {
             "algorithm": "dqn",
