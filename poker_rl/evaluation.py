@@ -132,13 +132,13 @@ def load_agent(
 def confidence_interval_95(
     values: List[float],
 ) -> Optional[float]:
-    if len(values) < 2:
-        return None
-
     if any(not math.isfinite(value) for value in values):
         raise ValueError(
             "Confidence interval values must be finite."
         )
+
+    if len(values) < 2:
+        return None
 
     degrees_of_freedom = len(values) - 1
     critical_value = T_CRITICAL_95.get(
