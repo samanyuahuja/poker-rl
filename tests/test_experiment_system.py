@@ -82,6 +82,10 @@ class TrainConfigTests(unittest.TestCase):
 
 
 class ConfidenceIntervalTests(unittest.TestCase):
+    def test_rejects_non_finite_single_sample(self):
+        with self.assertRaisesRegex(ValueError, "must be finite"):
+            confidence_interval_95([float("nan")])
+
     def test_single_value_has_no_interval(self):
         self.assertIsNone(
             confidence_interval_95([1.0])
