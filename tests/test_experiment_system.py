@@ -113,6 +113,13 @@ class ConfidenceIntervalTests(unittest.TestCase):
 
 
 class EvaluationInputTests(unittest.TestCase):
+    def test_empty_seed_list_does_not_create_output(self):
+        with tempfile.TemporaryDirectory() as directory:
+            output = Path(directory) / "matchup.csv"
+            with self.assertRaisesRegex(ValueError, "At least one evaluation seed"):
+                evaluate_matchup("random", "random", [], 2, output)
+            self.assertFalse(output.exists())
+
     def test_rejects_invalid_game_counts(self):
         for games_per_seat in [0, True, 1.5]:
             with self.subTest(games_per_seat=games_per_seat):
