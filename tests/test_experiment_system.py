@@ -113,6 +113,14 @@ class ConfidenceIntervalTests(unittest.TestCase):
 
 
 class EvaluationInputTests(unittest.TestCase):
+    def test_seeded_matchup_writes_reproducible_results(self):
+        with tempfile.TemporaryDirectory() as directory:
+            first = Path(directory) / "first.csv"
+            second = Path(directory) / "second.csv"
+            evaluate_matchup("random", "random", [17], 8, first)
+            evaluate_matchup("random", "random", [17], 8, second)
+            self.assertEqual(first.read_bytes(), second.read_bytes())
+
     def test_empty_seed_list_does_not_create_output(self):
         with tempfile.TemporaryDirectory() as directory:
             output = Path(directory) / "matchup.csv"
