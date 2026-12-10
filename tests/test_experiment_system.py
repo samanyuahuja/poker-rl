@@ -169,6 +169,13 @@ class EvaluationInputTests(unittest.TestCase):
             )
 
 class BenchmarkManifestTests(unittest.TestCase):
+    def test_reports_missing_manifest_column(self):
+        with tempfile.TemporaryDirectory() as directory:
+            manifest = Path(directory) / "manifest.csv"
+            manifest.write_text("algorithm,training_seed,budget_seconds\n", encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "missing fields: run_directory"):
+                read_training_manifest(manifest)
+
     def test_rejects_mismatched_seed_sets(self):
         row = {
             "algorithm": "dqn",
