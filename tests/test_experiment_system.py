@@ -82,6 +82,9 @@ class TrainConfigTests(unittest.TestCase):
 
 
 class ConfidenceIntervalTests(unittest.TestCase):
+    def test_empty_sample_has_no_confidence_interval(self):
+        self.assertIsNone(confidence_interval_95([]))
+
     def test_constant_samples_have_zero_interval_width(self):
         self.assertEqual(confidence_interval_95([0.25, 0.25, 0.25]), 0.0)
 
