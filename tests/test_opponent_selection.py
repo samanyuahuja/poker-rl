@@ -11,6 +11,10 @@ from poker_rl.opponent_selection import (
 
 
 class SelectionProbabilityTests(unittest.TestCase):
+    def test_rejects_sampling_probabilities_that_do_not_sum_to_one(self):
+        with self.assertRaisesRegex(ValueError, "sum to one"):
+            select_opponent([0.2, 0.3], np.random.default_rng(42))
+
     def test_rejects_nonfinite_tuning_values(self):
         for setting in ("beta", "temperature"):
             for value in (float("nan"), float("inf")):
