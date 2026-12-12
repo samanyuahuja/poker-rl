@@ -11,6 +11,15 @@ from poker_rl.opponent_selection import (
 
 
 class SelectionProbabilityTests(unittest.TestCase):
+    def test_rejects_nonfinite_tuning_values(self):
+        for setting in ("beta", "temperature"):
+            for value in (float("nan"), float("inf")):
+                with self.subTest(setting=setting, value=value):
+                    with self.assertRaisesRegex(ValueError, f"{setting} must be finite"):
+                        selection_probabilities(
+                            "uncertainty", [0.5], [2], **{setting: value}
+                        )
+
     def test_latest_selects_newest_opponent(self):
         probabilities = selection_probabilities(
             strategy="latest",

@@ -70,17 +70,17 @@ def validate_inputs(
             "Evaluation counts cannot be negative."
         )
 
-    if beta < 0:
-        raise ValueError("beta cannot be negative.")
+    if not np.isfinite(beta) or beta < 0:
+        raise ValueError("beta must be finite and non-negative.")
 
     if not 0 <= epsilon <= 1:
         raise ValueError(
             "epsilon must be between zero and one."
         )
 
-    if temperature <= 0:
+    if not np.isfinite(temperature) or temperature <= 0:
         raise ValueError(
-            "temperature must be greater than zero."
+            "temperature must be finite and greater than zero."
         )
 
 
