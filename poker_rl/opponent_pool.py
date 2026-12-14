@@ -45,6 +45,8 @@ class OpponentRecord:
         return opponent_score / self.evaluation_count
 
     def record_payoff(self, learner_payoff: float) -> None:
+        if not np.isfinite(learner_payoff):
+            raise ValueError("Learner payoff must be finite.")
         if learner_payoff > 0:
             self.learner_wins += 1
         elif learner_payoff < 0:
