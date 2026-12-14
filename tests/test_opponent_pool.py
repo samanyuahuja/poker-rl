@@ -11,6 +11,13 @@ from poker_rl.opponent_pool import (
 
 
 class OpponentRecordTests(unittest.TestCase):
+    def test_nonfinite_payoff_does_not_change_counts(self):
+        record = OpponentRecord(Path("checkpoint.pth"), 100)
+        for payoff in (float("nan"), float("inf"), float("-inf")):
+            with self.subTest(payoff=payoff), self.assertRaisesRegex(ValueError, "finite"):
+                record.record_payoff(payoff)
+        self.assertEqual(record.evaluation_count, 0)
+
     def test_tracks_payoffs_and_loss_rate(self):
         record = OpponentRecord(
             checkpoint_path=Path("checkpoint.pth"),
