@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+from numbers import Integral
 from pathlib import Path
 from typing import Dict, List, Optional
 
@@ -76,9 +77,9 @@ class HistoricalOpponentPool:
                 f"Choose from: {choices}."
             )
 
-        if max_size <= 0:
+        if isinstance(max_size, bool) or not isinstance(max_size, Integral) or max_size <= 0:
             raise ValueError(
-                "max_size must be greater than zero."
+                "max_size must be a positive integer."
             )
 
         self.strategy = strategy

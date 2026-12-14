@@ -38,6 +38,11 @@ class OpponentRecordTests(unittest.TestCase):
 
 
 class HistoricalOpponentPoolTests(unittest.TestCase):
+    def test_capacity_must_be_a_positive_integer(self):
+        for capacity in (0, True, 1.5):
+            with self.subTest(capacity=capacity), self.assertRaisesRegex(ValueError, "positive integer"):
+                HistoricalOpponentPool("latest", seed=42, max_size=capacity)
+
     def test_evicts_oldest_checkpoint(self):
         with TemporaryDirectory() as directory:
             root = Path(directory)
