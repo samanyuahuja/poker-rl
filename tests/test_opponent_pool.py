@@ -38,6 +38,11 @@ class OpponentRecordTests(unittest.TestCase):
 
 
 class HistoricalOpponentPoolTests(unittest.TestCase):
+    def test_unknown_checkpoint_cannot_record_payoff(self):
+        pool = HistoricalOpponentPool("latest", seed=42)
+        with self.assertRaisesRegex(ValueError, "Checkpoint is not in the pool"):
+            pool.record_payoff(Path("missing.pth"), 1.0)
+
     def test_empty_pool_cannot_sample(self):
         pool = HistoricalOpponentPool("latest", seed=42)
         with self.assertRaisesRegex(ValueError, "empty opponent pool"):
