@@ -38,6 +38,11 @@ class OpponentRecordTests(unittest.TestCase):
 
 
 class HistoricalOpponentPoolTests(unittest.TestCase):
+    def test_empty_pool_cannot_sample(self):
+        pool = HistoricalOpponentPool("latest", seed=42)
+        with self.assertRaisesRegex(ValueError, "empty opponent pool"):
+            pool.sample()
+
     def test_capacity_must_be_a_positive_integer(self):
         for capacity in (0, True, 1.5):
             with self.subTest(capacity=capacity), self.assertRaisesRegex(ValueError, "positive integer"):
