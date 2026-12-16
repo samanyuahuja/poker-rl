@@ -175,6 +175,13 @@ class EvaluationInputTests(unittest.TestCase):
             )
 
 class BenchmarkManifestTests(unittest.TestCase):
+    def test_empty_manifest_reports_missing_header(self):
+        with tempfile.TemporaryDirectory() as directory:
+            manifest = Path(directory) / "manifest.csv"
+            manifest.touch()
+            with self.assertRaisesRegex(ValueError, "has no header"):
+                read_training_manifest(manifest)
+
     def test_reports_missing_manifest_column(self):
         with tempfile.TemporaryDirectory() as directory:
             manifest = Path(directory) / "manifest.csv"
