@@ -38,6 +38,15 @@ class OpponentRecordTests(unittest.TestCase):
 
 
 class HistoricalOpponentPoolTests(unittest.TestCase):
+    def test_rejects_alias_for_existing_checkpoint(self):
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            pool = HistoricalOpponentPool("latest", seed=42)
+            pool.add_checkpoint(root / "first.pth", created_episode=1)
+            with self.assertRaisesRegex(ValueError, "already in the pool"):
+                pool.add_checkpoint(root / "sub" / ".." / "first.pth", created_episode=2)
+            self.assertEqual(len(pool), 1)
+
     def test_unknown_checkpoint_cannot_record_payoff(self):
         pool = HistoricalOpponentPool("latest", seed=42)
         with self.assertRaisesRegex(ValueError, "Checkpoint is not in the pool"):
