@@ -38,6 +38,16 @@ class OpponentRecordTests(unittest.TestCase):
 
 
 class HistoricalOpponentPoolTests(unittest.TestCase):
+    def test_payoff_updates_only_the_matching_checkpoint(self):
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            pool = HistoricalOpponentPool("latest", seed=42)
+            pool.add_checkpoint(root / "first.pth", created_episode=1)
+            pool.add_checkpoint(root / "second.pth", created_episode=2)
+            pool.record_payoff(root / "second.pth", -1.0)
+            self.assertEqual(pool.records[0].evaluation_count, 0)
+            self.assertEqual(pool.records[1].learner_losses, 1)
+
     def test_rejects_alias_for_existing_checkpoint(self):
         with TemporaryDirectory() as directory:
             root = Path(directory)
