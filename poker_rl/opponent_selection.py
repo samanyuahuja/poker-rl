@@ -96,9 +96,10 @@ def normalized_scores(scores: np.ndarray) -> np.ndarray:
     return scores / total
 
 
-def softmax(scores: np.ndarray) -> np.ndarray:
+def softmax(scores: np.ndarray, temperature: float = 1.0) -> np.ndarray:
     shifted = scores - np.max(scores)
-    exponentials = np.exp(shifted)
+    with np.errstate(over="ignore"):
+        exponentials = np.exp(shifted / temperature)
     return exponentials / exponentials.sum()
 
 
@@ -159,9 +160,7 @@ def selection_probabilities(
             losses + beta * uncertainty_bonus
         )
 
-        base_probabilities = softmax(
-            priority / temperature
-        )
+        base_probabilities = softmax(priority, temperature)
 
     return (
         (1 - epsilon) * base_probabilities
