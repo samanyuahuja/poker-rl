@@ -199,10 +199,8 @@ def select_opponent(
             "Probabilities cannot be negative."
         )
 
-    if not np.isclose(
-        probability_array.sum(),
-        1.0,
-    ):
+    total = float(probability_array.sum())
+    if not np.isclose(total, 1.0):
         raise ValueError(
             "Probabilities must sum to one."
         )
@@ -210,6 +208,6 @@ def select_opponent(
     return int(
         random_generator.choice(
             len(probability_array),
-            p=probability_array,
+            p=probability_array / total,
         )
     )

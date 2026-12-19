@@ -141,6 +141,14 @@ class SelectionProbabilityTests(unittest.TestCase):
                 evaluation_counts=[10, 2.5],
             )
 
+    def test_sampling_accepts_rounded_probabilities(self):
+        index = select_opponent(
+            [0.0, 0.999999],
+            np.random.default_rng(42),
+        )
+
+        self.assertEqual(index, 1)
+
     def test_seeded_sampling_is_reproducible(self):
         first_generator = np.random.default_rng(42)
         second_generator = np.random.default_rng(42)
