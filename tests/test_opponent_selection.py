@@ -83,6 +83,18 @@ class SelectionProbabilityTests(unittest.TestCase):
             1.0,
         )
 
+    def test_uncertainty_with_tiny_temperature(self):
+        probabilities = selection_probabilities(
+            strategy="uncertainty",
+            loss_rates=[0.5, 1.0, 1.0],
+            evaluation_counts=[1, 1, 1],
+            beta=0,
+            epsilon=0,
+            temperature=1e-310,
+        )
+
+        np.testing.assert_array_equal(probabilities, [0.0, 0.5, 0.5])
+
     def test_uniform_mixture_keeps_probability_positive(self):
         probabilities = selection_probabilities(
             strategy="pfsp",
