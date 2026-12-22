@@ -181,6 +181,9 @@ def evaluate_matchup(
             "Evaluation seeds must be unique."
         )
 
+    if any(seed >= 2**32 for seed in seeds):
+        raise ValueError("Evaluation seeds must be less than 2**32.")
+
     if (
         isinstance(games_per_seat, bool)
         or not isinstance(games_per_seat, Integral)
