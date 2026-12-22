@@ -262,6 +262,9 @@ def evaluate_matchup(
             )[1]
         )
 
+        if not all(math.isfinite(payoff) for payoff in (first_payoff, second_payoff)):
+            raise ValueError(f"Seat payoffs must be finite for evaluation seed {seed}.")
+
         combined_payoff = (
             first_payoff + second_payoff
         ) / 2
@@ -297,6 +300,9 @@ def evaluate_matchup(
             f"combined={combined_payoff:.4f}"
         )
 
+    mean_payoff = statistics.mean(combined_scores)
+    interval = confidence_interval_95(combined_scores)
+
     output_path.parent.mkdir(
         parents=True,
         exist_ok=True,
@@ -316,11 +322,6 @@ def evaluate_matchup(
         )
         writer.writeheader()
         writer.writerows(rows)
-
-    mean_payoff = statistics.mean(combined_scores)
-    interval = confidence_interval_95(
-        combined_scores
-    )
 
     summary = {
         "agent_a": agent_a_name,
