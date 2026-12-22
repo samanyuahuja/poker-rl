@@ -164,6 +164,13 @@ class EvaluationInputTests(unittest.TestCase):
                         output_path=Path("unused.csv"),
                     )
 
+    def test_rejects_seed_outside_numpy_range_before_evaluation(self):
+        with tempfile.TemporaryDirectory() as directory:
+            output = Path(directory) / "matchup.csv"
+            with self.assertRaisesRegex(ValueError, "seeds must be less than"):
+                evaluate_matchup("random", "random", [17, 2**32], 2, output)
+            self.assertFalse(output.exists())
+
     def test_rejects_duplicate_evaluation_seeds(self):
         with self.assertRaises(ValueError):
             evaluate_matchup(
