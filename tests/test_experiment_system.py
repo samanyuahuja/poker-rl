@@ -8,6 +8,7 @@ from poker_rl.benchmark import (
 )
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 from poker_rl.cli import build_parser
 from poker_rl.config import TrainConfig
@@ -119,6 +120,15 @@ class ConfidenceIntervalTests(unittest.TestCase):
 
 
 class EvaluationInputTests(unittest.TestCase):
+    def test_nonfinite_payoffs_do_not_overwrite_existing_output(self):
+        with tempfile.TemporaryDirectory() as directory:
+            output = Path(directory) / "matchup.csv"
+            output.write_text("previous evaluation\n")
+            with patch("poker_rl.evaluation.tournament", side_effect=[[0.0], [0.0, float("nan")]]):
+                with self.assertRaisesRegex(ValueError, "Seat payoffs must be finite"):
+                    evaluate_matchup("random", "random", [17], 2, output)
+            self.assertEqual(output.read_text(), "previous evaluation\n")
+
     def test_seeded_matchup_writes_reproducible_results(self):
         with tempfile.TemporaryDirectory() as directory:
             first = Path(directory) / "first.csv"
