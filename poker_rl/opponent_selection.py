@@ -148,7 +148,8 @@ def selection_probabilities(
         )
 
     else:
-        total_evaluations = float(counts.sum())
+        # Accumulate as integers so the total cannot overflow before taking its log.
+        total_evaluations = sum(int(count) for count in counts)
 
         uncertainty_bonus = np.sqrt(
             2
