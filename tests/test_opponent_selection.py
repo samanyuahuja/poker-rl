@@ -48,6 +48,15 @@ class SelectionProbabilityTests(unittest.TestCase):
             [1 / 3, 1 / 3, 1 / 3],
         )
 
+    def test_pfsp_falls_back_to_uniform_when_all_losses_are_zero(self):
+        probabilities = selection_probabilities(
+            strategy="pfsp",
+            loss_rates=[0.0, 0.0, 0.0],
+            evaluation_counts=[1, 10, 100],
+            epsilon=0,
+        )
+        np.testing.assert_allclose(probabilities, [1 / 3] * 3)
+
     def test_pfsp_prioritizes_larger_weakness(self):
         probabilities = selection_probabilities(
             strategy="pfsp",
