@@ -93,6 +93,15 @@ class SelectionProbabilityTests(unittest.TestCase):
 
         np.testing.assert_allclose(probabilities, [0.26894142, 0.73105858])
 
+    def test_uncertainty_rejects_overflowing_priorities(self):
+        with self.assertRaisesRegex(ValueError, "priorities must be finite"):
+            selection_probabilities(
+                strategy="uncertainty",
+                loss_rates=[0.0, 1.0],
+                evaluation_counts=[0, 100],
+                beta=1e308,
+            )
+
     def test_uncertainty_with_tiny_temperature(self):
         probabilities = selection_probabilities(
             strategy="uncertainty",
