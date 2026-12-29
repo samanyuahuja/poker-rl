@@ -157,9 +157,10 @@ def selection_probabilities(
             / (counts + 1)
         )
 
-        priority = (
-            losses + beta * uncertainty_bonus
-        )
+        with np.errstate(over="ignore"):
+            priority = losses + beta * uncertainty_bonus
+        if not np.all(np.isfinite(priority)):
+            raise ValueError("Uncertainty priorities must be finite.")
 
         base_probabilities = softmax(priority, temperature)
 
